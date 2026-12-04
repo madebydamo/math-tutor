@@ -12,8 +12,6 @@
     with lib;
     with {inherit (lib.neo) mkOption mkEnableOption;}; let
       name = plugin.name "mathtutor";
-      # Built by this flake (modules/packages.nix), loaded by Neo; both containers run it.
-      tag = config.neo.core.images.${name}.ref;
       tutorGroup = lib.neo.ui.mkGroup {
         id = "tutor";
         label = "AI tutor";
@@ -137,8 +135,10 @@
               auth.publicPaths = ["^/health$"];
             }
             // lib.neo.mkContainerDefinitions {
-              ${name} = tag;
-              "${name}-agent" = tag;
+              # null: both run the image this plugin builds (image.nix,
+              # neo.core.containerImages); Neo sets it on the containers.
+              ${name} = null;
+              "${name}-agent" = null;
             }
             // lib.neo.mkAppdata "${config.neo.core.volumes.appdata}/${name}"
             // lib.neo.mkServiceMeta {
