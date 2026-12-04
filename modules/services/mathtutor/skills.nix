@@ -23,14 +23,14 @@
         - Web app container `${name}` (port ${toString cfg.port}) on its service network `app-${name}` and `${name}-sandbox`; SQLite + photos in appdata `app/`
         - Tutor container `${name}-agent` (port ${toString cfg.agentPort}) only on `${name}-sandbox`; runs `claude -p` per message with math MCP tools (no network for the tools); HOME in appdata `agent/home`
         - The app trusts the login (`Remote-User`) only on requests from SWAG (header `X-Neo-Proxy-Secret`); direct calls are anonymous (401)
-        - Image built by the plugin, loaded by `${name}-image`
+        - Image built by the plugin, loaded by Neo when `docker-${name}` or `docker-${name}-agent` starts (one image for both)
         - Identity comes from tinyauth (`Remote-User`): `services.${name}.studentUser` is the student, `services.${name}.adminUsers` see /admin
         - Progress API for the coach: `GET /api/admin/overview`, `/api/admin/struggles`, `/api/admin/briefing` (needs a coach login through the website)
         - Logs are JSON lines with `level`; tutor turns log `event=tutor_turn` (feature, status, seconds, cost), exam grading `job=grading`, Telegram failures `event=telegram_failed`
         - With monitoring on: Grafana dashboard "Mathe-Trainer${plugin.label}" (Apps folder); metrics on `${name}:9464/metrics` (`mathtutor_*`, `neo_app_*`)
 
         ## Procedures
-        1. `systemctl status ${name}-image docker-${name} docker-${name}-agent`
+        1. `systemctl status docker-${name} docker-${name}-agent`
         2. `docker logs ${name} --tail 100`, `docker logs ${name}-agent --tail 100`
         3. Tutor auth check: `docker exec ${name} python -c "import urllib.request as u; print(u.urlopen('http://${name}-agent:${toString cfg.agentPort}/health').read())"` → `"auth": true`
         4. Tutor not signed in: set `services.${name}.claudeToken` (from `claude setup-token`) or `services.${name}.anthropicApiKey`, or run `docker exec -it ${name}-agent claude` and `/login`

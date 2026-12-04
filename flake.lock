@@ -204,17 +204,18 @@
         "flake-parts": "flake-parts_2",
         "hermes-agent": "hermes-agent",
         "import-tree": "import-tree_2",
+        "nix2container": "nix2container",
         "nixpkgs": [
           "nixpkgs"
         ],
         "pyproject-nix": "pyproject-nix"
       },
       "locked": {
-        "lastModified": 1794824339,
-        "narHash": "sha256-DuhtkaS+hdMwyJx8cNT47diGY8OkNHMRBR27N5zaDfc=",
+        "lastModified": 1796398973,
+        "narHash": "sha256-l+N682wNkgnMPJvB4S5EBnIObCrlHfk7vYOF0bNR/d0=",
         "owner": "madebydamo",
         "repo": "neo",
-        "rev": "15be2b29f71b6823d6bcb8a4884c1238ad22bc19",
+        "rev": "1858487e65f2c3d771a13bf1e7bbfc382b545b43",
         "type": "github"
       },
       "original": {
@@ -226,6 +227,7 @@
     "nix2container": {
       "inputs": {
         "nixpkgs": [
+          "neo",
           "nixpkgs"
         ]
       },
@@ -356,7 +358,6 @@
         "flake-parts": "flake-parts",
         "import-tree": "import-tree",
         "neo": "neo",
-        "nix2container": "nix2container",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable"
       }

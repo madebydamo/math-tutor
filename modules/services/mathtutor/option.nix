@@ -1,7 +1,7 @@
 # Options of the Mathe-Trainer: a personal maths coach (Mathematik II, HF) with an AI tutor.
 # Two containers from one self-built image: the web app (`<name>`) and the tutor agent
 # (`<name>-agent`, Claude Code with math tools on its own network, no access to other services).
-{withSystem, ...}: {
+{...}: {
   neoPlugin.modules.mathtutor-option = {
     config,
     lib,
@@ -12,8 +12,8 @@
     with lib;
     with {inherit (lib.neo) mkOption mkEnableOption;}; let
       name = plugin.name "mathtutor";
-      image = withSystem pkgs.stdenv.hostPlatform.system ({config, ...}: config.packages.mathtutor-image);
-      tag = "${name}:${builtins.unsafeDiscardStringContext image.imageTag}";
+      # Built by this flake (modules/packages.nix), loaded by Neo; both containers run it.
+      tag = config.neo.core.images.${name}.ref;
       tutorGroup = lib.neo.ui.mkGroup {
         id = "tutor";
         label = "AI tutor";
@@ -139,7 +139,6 @@
             // lib.neo.mkContainerDefinitions {
               ${name} = tag;
               "${name}-agent" = tag;
-              extraUnits = ["${name}-image"];
             }
             // lib.neo.mkAppdata "${config.neo.core.volumes.appdata}/${name}"
             // lib.neo.mkServiceMeta {

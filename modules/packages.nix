@@ -1,10 +1,13 @@
 # The Mathe-Trainer app (Python/FastAPI + SymPy) and its OCI image (nix2container).
 # One image runs both containers: the web app (MT_ROLE=app) and the isolated tutor
-# agent (MT_ROLE=agent, Claude Code + math tools). The tag is the image's Nix hash.
+# agent (MT_ROLE=agent, Claude Code + math tools). Neo loads it (neo.core.images,
+# modules/services/mathtutor/default.nix); nix2container is Neo's pin (the
+# perSystem argument from flakeModules.plugin).
 {inputs, ...}: {
   perSystem = {
     system,
     lib,
+    nix2container,
     ...
   }: let
     # claude-code is unfree; allow exactly that package.
@@ -19,7 +22,7 @@
       config.allowUnfreePredicate = p: builtins.elem (lib.getName p) ["claude-code"];
     };
     inherit (pkgsUnstable) claude-code;
-    n2c = inputs.nix2container.packages.${system}.nix2container;
+    n2c = nix2container;
 
     python = pkgs.python3.withPackages (p:
       with p; [
